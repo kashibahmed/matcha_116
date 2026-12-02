@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0E1512;
+  --ink-soft: #18231D;
+  --deep-matcha: #1F3A2B;
+  --matcha: #8DB33A;
+  --gold: #C8963E;
+  --vermilion: #C8452C;
+  --cream: #F6F1E7;
+  --linen: #E9E0CE;
+  --text-muted-light: #5B6358;
+  --text-muted-dark: #A9B3A4;
+  --line-light: #DDD3BF;
+  --line-dark: rgba(246, 241, 231, 0.14);
+
+  /* Legacy mappings */
+  --color-ink: var(--ink);
+  --color-deep-matcha: var(--deep-matcha);
+  --color-matcha: var(--matcha);
+  --color-gold: var(--gold);
+  --color-vermilion: var(--vermilion);
+  --color-cream: var(--cream);
+  --color-linen: var(--linen);
+}
+
+.font-numbers {
+  font-family: var(--font-numbers), var(--font-sans), system-ui, -apple-system, sans-serif !important;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "lnum" 1, "pnum" 1;
+}
+
+html {
+  background-color: var(--color-ink);
+  color: var(--color-ink);
+  scroll-behavior: auto !important;
+}
+
+html, body {
+  overflow-x: clip; /* never "hidden": it breaks sticky */
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-ink);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: #1F3A2B;
+  color: #F6F1E7;
+}
+
+/* Film Grain Texture */
+.bg-grain {
+  background-image: url("/grain.svg");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* 3D Perspective for Flip Book */
+.perspective-1200 {
+  perspective: 1400px;
+  perspective-origin: center center;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Clip-path reveal base */
+.clip-reveal-init {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+.clip-reveal-active {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Drop-cap */
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.75rem;
+  line-height: 0.82;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.2rem;
+  font-weight: 400;
+  color: var(--color-deep-matcha);
+}
+
+/* Accessible outline states */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-matcha);
+  outline-offset: 3px;
+}
+
+/* Infinite Reviews Marquee */
+@keyframes review-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-review-marquee {
+  display: flex;
+  width: max-content;
+  animation: review-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-review-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
