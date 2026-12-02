@@ -27,7 +27,7 @@
 }
 
 .font-numbers {
-  font-family: var(--font-numbers), var(--font-sans), system-ui, -apple-system, sans-serif !important;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif !important;
   font-variant-numeric: lining-nums proportional-nums;
   font-feature-settings: "lnum" 1, "pnum" 1;
 }

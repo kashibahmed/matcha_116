@@ -16,13 +16,6 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const numbersFont = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-numbers",
-  display: "swap",
-});
-
 const notoSerifJP = Noto_Serif_JP({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
@@ -78,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${numbersFont.variable} ${dmSans.variable} ${notoSerifJP.variable} ${caveat.variable}`}
+      className={`${cormorant.variable} ${dmSans.variable} ${notoSerifJP.variable} ${caveat.variable}`}
     >
       <head>
         <link
