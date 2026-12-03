@@ -18,7 +18,7 @@ export default function Hero() {
   useEffect(() => {
     const section = sectionRef.current!;
     const canvas = canvasRef.current!;
-    const ctx = canvas.getContext("2d")!; // transparent, so the poster shows until a frame is drawn
+    const ctx = (canvas.getContext("2d", { desynchronized: true }) ?? canvas.getContext("2d"))!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const set = window.innerWidth < HERO.breakpoint ? HERO.mobile : HERO.desktop;
     const urls = Array.from({ length: set.count }, (_, i) => frameUrl(set, i));
@@ -67,7 +67,7 @@ export default function Hero() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
-      ctx.imageSmoothingQuality = "medium";
+      ctx.imageSmoothingQuality = "low";
       lastImg = undefined;
       render(); // redraw in the same tick so it never flashes blank
     };
@@ -129,12 +129,12 @@ export default function Hero() {
           />
         </picture>
 
-        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full" />
+        <canvas ref={canvasRef} aria-hidden className="absolute inset-0 h-full w-full will-change-transform" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/45" />
 
         <div
           ref={titleRef}
-          className="absolute left-6 top-28 max-w-xl text-[#F6F1E7] md:left-16 md:top-36 select-none"
+          className="absolute left-6 top-28 max-w-xl text-[#F6F1E7] md:left-16 md:top-36 select-none will-change-transform"
         >
           <p className="mb-3 text-xs uppercase tracking-[0.3em] font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
             Slow ceremony · Modern pour

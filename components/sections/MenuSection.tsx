@@ -130,7 +130,7 @@ export function MenuSection() {
           {menuShowcaseData.items.map((item) => (
             <article
               key={item.id}
-              className="menu-card group relative flex flex-col justify-between bg-ink-soft/90 border border-line-dark rounded-3xl p-5 sm:p-6 transition-all duration-500 hover:border-gold/45 hover:-translate-y-1.5 shadow-xl backdrop-blur-sm"
+              className="menu-card group relative flex flex-col justify-between bg-ink-soft/95 border border-line-dark rounded-3xl p-5 sm:p-6 transition-all duration-500 hover:border-gold/45 hover:-translate-y-1.5 shadow-xl"
             >
               {/* Top Row: Badge + Rating */}
               <div>

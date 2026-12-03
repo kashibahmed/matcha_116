@@ -135,7 +135,7 @@ export function OurStory() {
                 playsInline
                 preload="auto"
                 aria-label="Matcha 116 ceremonial drink preparation video"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-center will-change-transform"
               />
 
               {/* Subtle Gradient Vignette */}

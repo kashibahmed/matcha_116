@@ -13,7 +13,7 @@ export function FilmGrain({ className, opacity = "opacity-[0.035]" }: FilmGrainP
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 z-10 bg-grain mix-blend-overlay will-change-transform",
+        "pointer-events-none absolute inset-0 z-10 bg-grain",
         opacity,
         className
       )}

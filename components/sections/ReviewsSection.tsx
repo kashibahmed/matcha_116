@@ -59,7 +59,7 @@ export function ReviewsSection() {
             <article
               key={`${review.id}-${index}`}
               aria-hidden={index >= reviewsData.reviews.length}
-              className="w-[310px] sm:w-[380px] lg:w-[420px] shrink-0 bg-ink-soft/90 border border-line-dark rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-gold/50 shadow-xl backdrop-blur-sm"
+              className="w-[310px] sm:w-[380px] lg:w-[420px] shrink-0 bg-ink-soft/95 border border-line-dark rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300 hover:border-gold/50 shadow-xl"
             >
               <div>
                 {/* 5-Star Rating */}

@@ -14,6 +14,7 @@ export function Header() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
+  const isVisibleRef = useRef(true);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -25,26 +26,36 @@ export function Header() {
       onLeaveBack: () => setIsPastHero(false),
     });
 
-    // 2. Directional hide/show using only transform (translateY)
+    // 2. Directional hide/show using only transform (translateY), rAF-throttled
+    let rafId = 0;
     const handleScroll = () => {
-      const currentY = window.scrollY;
-      if (currentY < 120) {
-        setIsHeaderVisible(true);
-      } else {
-        const delta = currentY - lastScrollY.current;
-        if (delta > 8) {
-          setIsHeaderVisible(false); // scrolling down
-        } else if (delta < -8) {
-          setIsHeaderVisible(true);  // scrolling up
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const currentY = window.scrollY;
+        let nextVisible = isVisibleRef.current;
+
+        if (currentY < 120) {
+          nextVisible = true;
+        } else {
+          const delta = currentY - lastScrollY.current;
+          if (delta > 8) nextVisible = false;
+          else if (delta < -8) nextVisible = true;
         }
-      }
-      lastScrollY.current = currentY;
+
+        if (nextVisible !== isVisibleRef.current) {
+          isVisibleRef.current = nextVisible;
+          setIsHeaderVisible(nextVisible);
+        }
+        lastScrollY.current = currentY;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       st.kill();
+      cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
@@ -109,7 +120,7 @@ export function Header() {
       <header
         aria-label="Main Navigation"
         className={cn(
-          "fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ease-out",
+          "fixed top-0 left-0 right-0 z-40 transition-transform duration-300 ease-out will-change-transform",
           isHeaderVisible ? "translate-y-0" : "-translate-y-full",
           isPastHero
             ? "bg-cream/95 backdrop-blur-md border-b border-line-light shadow-sm py-3 text-ink"

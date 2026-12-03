@@ -29,7 +29,7 @@ export function ScrollProgress() {
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-matcha via-gold to-vermilion transform scale-x-0 transition-transform duration-75 ease-out"
+        className="h-full w-full origin-left bg-gradient-to-r from-matcha via-gold to-vermilion transform scale-x-0 will-change-transform"
       />
     </div>
   );
